@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIRAH RASTIANO MD | Neural Deployment Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bot: #00f2ea; --secondary-bot: #bc13fe; --bg-obsidian: #08080a;
+            --panel-glass: rgba(15, 15, 20, 0.8); --neon-green: #39ff14; --text-gray: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background-color: var(--bg-obsidian); color: #e2e8f0; background-image: linear-gradient(rgba(0, 242, 234, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 234, 0.03) 1px, transparent 1px); background-size: 30px 30px; }
+        
+        /* --- MUSIC MODAL --- */
+        #music-gate { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .btn-deploy { padding: 15px 30px; background: var(--primary-bot); border: none; cursor: pointer; font-weight: 900; text-transform: uppercase; margin: 10px; }
+
+        .container { max-width: 900px; margin: auto; padding: 40px 20px; }
+        .glitch-logo { font-size: 2rem; font-weight: 900; color: #fff; text-align: center; margin-bottom: 30px; text-shadow: 2px 0 var(--primary-bot); }
+        .bot-card { background: var(--panel-glass); border: 1px solid #1e293b; padding: 30px; border-radius: 4px; }
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; font-size: 0.8rem; }
+        .order-btn { display: block; width: 100%; padding: 15px; border: 1px solid var(--primary-bot); color: var(--primary-bot); text-align: center; text-decoration: none; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .order-btn:hover { background: var(--primary-bot); color: #000; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="music-gate">
+    <h1 style="color:var(--primary-bot)">SAMIRAH RASTIANO MD</h1>
+    <p>INITIALIZE TECH AUDIO?</p>
+    <div>
+        <button class="btn-deploy" onclick="audioAction(true)">YES</button>
+        <button class="btn-deploy" style="background:transparent; border:1px solid #555" onclick="audioAction(false)">NO</button>
+    </div>
+</div>
+
+<audio id="tech-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="glitch-logo">SAMIRAH RASTIANO MD</div>
+
+    <div class="bot-card">
+        <label>SELECT SERVICE PROTOCOL:</label>
+        <select id="service-select" onchange="switchService()" style="width:100%; padding:10px; background:#000; color:white; border:1px solid #444;">
+            <option value="bot">WHATSAPP BOT DEPLOYMENT (100 KES)</option>
+            <option value="boost">WHATSAPP CHANNEL BOOST</option>
+        </select>
+    </div>
+
+    <div id="bot-section" class="bot-card" style="margin-top:20px;">
+        <label>CHOOSE CORE ENGINE:</label>
+        <select id="engine-select" onchange="renderFeatures()" style="width:100%; padding:10px; background:#000; color:white; border:1px solid #444; margin-bottom:20px;">
+            <option value="cypher">CYPHER X</option>
+            <option value="bwm">BWM XMD</option>
+        </select>
+        
+        <div id="feature-box" class="checkbox-grid"></div>
+        <button class="order-btn" onclick="sendToWhatsApp()">DEPLOY ENGINE</button>
+    </div>
+
+    <div id="boost-section" class="bot-card hidden" style="margin-top:20px;">
+        <h3>CHANNEL BOOST SERVICES</h3>
+        <p>1K Members: 600 KES</p>
+        <p>1K Reactions: 450 KES</p>
+        <a href="https://wa.me/254706181234?text=I am interested in Channel Boost services." class="order-btn">CONNECT TO AGENT</a>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="https://www.instagram.com/kanairo_geins_254" style="color:white; margin:10px;">IG</a>
+        <a href="https://www.tiktok.com/@rastiano_dior" style="color:white; margin:10px;">TT</a>
+        <a href="https://t.me/rastianoamonje" style="color:white; margin:10px;">TG</a>
+    </div>
+</div>
+
+<script>
+    const features = ["Auto View Status", "See Deleted Messages", "Download Songs", "Save View Once", "Fake Recording", "Always Online", "Fake Typing", "Auto Like Status", "AI Features", "ChatGPT Built-In", "Auto Blue Ticks", "Auto React Texts", "Download Vids", "Create Images"];
+    const engineConfig = ["Typing/Recording/Online", "Public/Private Mode", "Auto-React", "Auto-Read", "Auto-Like Status", "Auto-View Status", "Anti-Delete", "Anti-Call", "Anti-Group Link", "Anti-Group Mention", "Autobio", "Chatbot"];
+
+    function audioAction(play) {
+        if(play) document.getElementById('tech-music').play();
+        document.getElementById('music-gate').style.display = 'none';
+    }
+
+    function switchService() {
+        const val = document.getElementById('service-select').value;
+        document.getElementById('bot-section').classList.toggle('hidden', val !== 'bot');
+        document.getElementById('boost-section').classList.toggle('hidden', val !== 'boost');
+    }
+
+    function renderFeatures() {
+        const engine = document.getElementById('engine-select').value;
+        const box = document.getElementById('feature-box');
+        box.innerHTML = '';
+        
+        [...features, ...engineConfig].forEach(f => {
+            box.innerHTML += `<div><input type="checkbox" value="${f}"> ${f}</div>`;
+        });
+
+        if(engine === 'bwm') {
+            box.innerHTML += `<div><input type="checkbox" value="Fun Menu"> Fun Menu</div><div><input type="checkbox" value="Stalk Menu"> Stalk Menu</div><div><input type="checkbox" value="Sport Menu"> Sport Menu</div>`;
+        } else {
+            box.innerHTML += `<div><input type="checkbox" value="Toggle Options"> Toggle On/Off Options</div>`;
+        }
+    }
+
+    function sendToWhatsApp() {
+        let sel = Array.from(document.querySelectorAll('input:checked')).map(i => i.value);
+        let msg = `DEPLOYMENT REQUEST: ${document.getElementById('engine-select').value}. Features: ${sel.join(', ')}. Price: 100 KES.`;
+        window.open(`https://wa.me/254706181234?text=${encodeURIComponent(msg)}`);
+    }
+
+    renderFeatures();
+</script>
+</body>
+</html>
